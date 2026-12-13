@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2736" />
+  <meta name="description" content="خدمات تنظيف المجالس والمفروشات والفرشات وخزانات المياه. تواصل معنا للحجز والاستفسار." />
+  <link rel="preconnect" href="https://analytics.tiktok.com" />
+  <title>تنظيف المجالس والمفروشات والخزانات</title>
+  <style>
+    :root {
+      --navy: #0b2635;
+      --navy-deep: #071b27;
+      --teal: #0a8c8c;
+      --teal-bright: #18b3a6;
+      --mint: #dff8ef;
+      --sand: #f2faf8;
+      --accent: #8ee8dc;
+      --ink: #18303d;
+      --muted: #6b7c83;
+      --white: #ffffff;
+      --shadow: 0 22px 60px rgba(5, 28, 40, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 14%, rgba(24, 179, 166, 0.13) 0 9%, transparent 26%),
+        radial-gradient(circle at 94% 86%, rgba(24, 179, 166, 0.15) 0 8%, transparent 23%),
+        var(--sand);
+      font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 34px 18px;
+      overflow: hidden;
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(10, 140, 140, 0.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .page::before {
+      top: -132px;
+      right: -72px;
+      box-shadow: 0 0 0 24px rgba(10, 140, 140, 0.035), 0 0 0 48px rgba(10, 140, 140, 0.025);
+    }
+
+    .page::after {
+      bottom: -155px;
+      left: -100px;
+      border-color: rgba(24, 179, 166, 0.2);
+      box-shadow: 0 0 0 24px rgba(24, 179, 166, 0.04), 0 0 0 48px rgba(24, 179, 166, 0.025);
+    }
+
+    .flyer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.92fr) minmax(310px, 1.08fr);
+      width: min(100%, 980px);
+      min-height: 630px;
+      overflow: hidden;
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 45px 43px 31px;
+      color: var(--white);
+      background:
+        linear-gradient(145deg, rgba(14, 71, 86, 0.72), rgba(4, 27, 39, 0.96)),
+        var(--navy);
+      isolation: isolate;
+      text-align: center;
+    }
+
+    .hero > div:first-child,
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.28;
+      background:
+        linear-gradient(30deg, transparent 48%, rgba(255, 255, 255, 0.1) 49%, transparent 50%),
+        linear-gradient(-30deg, transparent 48%, rgba(255, 255, 255, 0.1) 49%, transparent 50%);
+      background-size: 76px 130px;
+      transform: scale(1.4) rotate(-8deg);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      left: -158px;
+      bottom: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.035), 0 0 0 38px rgba(255, 255, 255, 0.025);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 7px 13px;
+      color: #b9fff1;
+      background: rgba(24, 179, 166, 0.16);
+      border: 1px solid rgba(142, 255, 235, 0.26);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--teal-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(24, 179, 166, 0.13);
+    }
+
+    .hero-content {
+      margin-top: 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #8ee8dc;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      max-width: 450px;
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      max-width: 380px;
+      margin: 22px auto 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 16px;
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      color: #e8fffb;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .location svg {
+      flex: 0 0 auto;
+      color: var(--accent);
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      margin-top: 36px;
+    }
+
+    .mini-note {
+      max-width: 200px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.57);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .water-mark {
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      color: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+    }
+
+    .water-mark svg {
+      width: 41px;
+      height: 41px;
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 46px 50px 37px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      width: 100%;
+      margin: 0 0 19px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 32px;
+      height: 3px;
+      background: var(--teal-bright);
+      border-radius: 4px;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 14px;
+      width: 100%;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: #29434e;
+      font-size: 13px;
+      font-weight: 700;
+      justify-content: center;
+    }
+
+    .check {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      color: var(--teal);
+      background: var(--mint);
+      border-radius: 8px;
+    }
+
+    .check svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      width: 100%;
+      margin-bottom: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #edf0ed;
+    }
+
+    .feature {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 7px;
+      color: var(--navy);
+      background: #dff8ef;
+      border-radius: 11px;
+    }
+
+    .feature-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact {
+      margin-top: auto;
+      padding-top: 5px;
+      text-align: center;
+    }
+
+    .contact-caption {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .phone {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--navy);
+      font-size: 25px;
+      font-weight: 900;
+      direction: ltr;
+      letter-spacing: 1px;
+    }
+
+    .credit {
+      margin: 20px 0 0;
+      color: #9aa8aa;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .credit a {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .credit a:hover {
+      text-decoration: underline;
+    }
+
+    .floating-actions {
+      position: fixed;
+      z-index: 10;
+      top: 50%;
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(-50%);
+    }
+
+    .floating-action {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      direction: rtl;
+      outline: none;
+    }
+
+    .floating-label {
+      min-width: 104px;
+      padding: 8px 11px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(11, 38, 53, 0.08);
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(5, 28, 40, 0.13);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.35;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .floating-circle {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      box-shadow: 0 9px 23px rgba(5, 28, 40, 0.22);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .floating-circle svg {
+      width: 29px;
+      height: 29px;
+    }
+
+    .floating-call .floating-circle {
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .floating-whatsapp .floating-circle {
+      color: var(--white);
+      background: #16a883;
+    }
+
+    .floating-action:hover .floating-circle,
+    .floating-action:focus-visible .floating-circle {
+      transform: scale(1.08);
+      box-shadow: 0 13px 28px rgba(5, 28, 40, 0.29);
+    }
+
+    .floating-action:hover .floating-label,
+    .floating-action:focus-visible .floating-label {
+      transform: translateX(-3px);
+      box-shadow: 0 10px 26px rgba(5, 28, 40, 0.18);
+    }
+
+    .floating-action:focus-visible .floating-circle {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 14px;
+      }
+
+      .flyer {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 22px;
+      }
+
+      .hero {
+        min-height: 420px;
+        padding: 30px 27px 26px;
+      }
+
+      .hero-content {
+        margin-top: 27px;
+      }
+
+      h1 {
+        font-size: clamp(42px, 13vw, 60px);
+      }
+
+      .hero-copy {
+        max-width: 315px;
+        font-size: 14px;
+      }
+
+      .details {
+        padding: 32px 27px 25px;
+      }
+
+      .floating-actions {
+        right: max(8px, env(safe-area-inset-right));
+        gap: 10px;
+      }
+
+      .floating-circle {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+      }
+
+      .floating-circle svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .floating-label {
+        min-width: 96px;
+        padding: 7px 8px;
+        font-size: 10px;
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero {
+        min-height: 400px;
+      }
+
+      .details {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .service-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .phone {
+        font-size: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .floating-circle,
+      .floating-label {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="flyer" aria-label="خدمات تنظيف المجالس والمفروشات والخزانات">
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            خدمات تنظيف متخصصة
+          </div>
+
+          <div class="hero-content">
+            <p class="eyebrow">خدمة احترافية • نتيجة تدوم</p>
+            <h1>تنظيف المجالس <span>والمفروشات والخزانات</span></h1>
+            <p class="hero-copy">
+              نقدم خدمات تنظيف المجالس والفرشات والمفروشات وخزانات المياه بعناية واهتمام بالتفاصيل.
+            </p>
+            <div class="location">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+              تواصل معنا لحجز موعدك
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <p class="mini-note">نظافة وعناية بمفروشاتك وخزانات المياه — اتصل الآن واحجز موعدك.</p>
+          <div class="water-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M24 5C19.2 12.7 12 20.1 12 29.1a12 12 0 0 0 24 0C36 20.1 28.8 12.7 24 5Z"></path>
+              <path d="M18.5 29.5c0 3.9 2.4 6.4 5.8 7"></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="details">
+        
+
+        <p class="section-label">تنظيف المجالس والمفروشات والخزانات</p>
+        <ul class="service-list">
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="m5 12 4.5 4.5L19 7"></path>
+              </svg>
+            </span>
+            تنظيف المجالس
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="m5 12 4.5 4.5L19 7"></path>
+              </svg>
+            </span>
+            تنظيف الفرشات والسجاد
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="m5 12 4.5 4.5L19 7"></path>
+              </svg>
+            </span>
+            تنظيف المفروشات
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="m5 12 4.5 4.5L19 7"></path>
+              </svg>
+            </span>
+            تنظيف خزانات المياه
+          </li>
+        </ul>
+
+        <div class="features" aria-label="مميزات الخدمة">
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"></path>
+              </svg>
+            </span>
+            عناية بالتفاصيل
+          </div>
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 7v5l3.5 2"></path>
+              </svg>
+            </span>
+            إنجاز سريع
+          </div>
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3.5 19 6v5.1c0 4.1-2.7 7.8-7 9.4-4.3-1.6-7-5.3-7-9.4V6l7-2.5Z"></path>
+                <path d="m8.8 12 2.1 2.1 4.5-4.5"></path>
+              </svg>
+            </span>
+            أمان وراحة
+          </div>
+        </div>
+
+        <div class="contact">
+          <p class="contact-caption">للحجز والاستفسار تواصل معنا الآن</p>
+          <a class="phone" href="tel:0573055427" dir="ltr" aria-label="اتصال على الرقم 0573055427">0573055427</a>
+          <p class="credit">
+            جميع الحقوق محفوظة © <span id="year"></span>
+            <br />
+            تم التصميم بواسطة
+            <a href="https://wa.me/201029095046" target="_blank" rel="noopener">م. نجوى إبراهيم</a>
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <nav class="floating-actions" aria-label="خيارات التواصل السريع">
+    <a class="floating-action floating-call" href="tel:0573055427" aria-label="اتصل الآن على 0573055427">
+      <span class="floating-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6.6 3.8 9 3l2.1 5-2 1.5a14.5 14.5 0 0 0 5.4 5.4l1.5-2 5 2.1-.8 2.4a2.8 2.8 0 0 1-3.1 1.9C9.8 18.2 5.8 14.2 4.7 6.9a2.8 2.8 0 0 1 1.9-3.1Z"></path>
+        </svg>
+      </span>
+      <span class="floating-label">اتصل الآن</span>
+    </a>
+    <a class="floating-action floating-whatsapp" href="https://wa.me/966573055427" target="_blank" rel="noopener" aria-label="تواصل معنا عبر الواتساب">
+      <span class="floating-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"></path>
+          <path d="M9 8.5c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c.7 1.2 1.6 2 2.8 2.6l.7-.6c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.4.2-1 .3-1.5.1-1.6-.4-3-1.3-4.2-2.5-1.2-1.2-2.1-2.6-2.5-4.2-.2-.5-.1-1.1.1-1.5Z"></path>
+        </svg>
+      </span>
+      <span class="floating-label">تواصل معنا عبر الـ WhatsApp</span>
+    </a>
+  </nav>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+      var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+      ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+      ttq.load('D6P3J1BC77UAQ8PMBVKG');
+      ttq.page();
+    }(window, document, 'ttq');
+  </script>
+  
+<script>
+ document.querySelectorAll('a[href^="tel:"], a.floating-whatsapp').forEach(function(link){link.addEventListener('click',function(){if(window.ttq && typeof window.ttq.track === 'function') window.ttq.track('Contact');});});
+</script>
+</body>
+</html>
